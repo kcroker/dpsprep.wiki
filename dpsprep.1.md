@@ -81,4 +81,4 @@
     
                   dpsprep --no-text input.djvu
     
-    v2.5.4-6-gf672c01                           2026-05-05                                 DPSPREP(1)
+    v2.5.4-6-g4824493                           2026-05-05                                 DPSPREP(1)
