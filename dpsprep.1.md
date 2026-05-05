@@ -57,11 +57,11 @@
                   Delete any existing files in the working directory prior to writing to it.
     
     EXAMPLES
-           Produce `file.pdf` in the current directory:
+           Produce "file.pdf" in the current directory:
     
                   dpsprep /wherever/file.djvu
     
-           Produce `output.pdf` with reduced image quality and aggressive PDF image optimizations:
+           Produce "output.pdf" with reduced image quality and aggressive PDF image optimizations:
     
                   dpsprep --quality=30 -O3 input.djvu output.pdf
     
@@ -81,4 +81,4 @@
     
                   dpsprep --no-text input.djvu
     
-    v2.5.4-6-g0c4d24d                           2026-05-05                                 DPSPREP(1)
+    v2.5.4-6-gf672c01                           2026-05-05                                 DPSPREP(1)
