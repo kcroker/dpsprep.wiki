@@ -12,9 +12,27 @@
            The  name  comes  from Sony's Digital Paper System (DPS), for which the tool was initially
            developed.
     
+           The usage should be straightforward, however the options that accept page  ranges  require
+           some elaboration. For example, the --mode option accepts the following values:
+    
+               `rgb`, `rgb[3]`, `rgb[3-4]`, `rgb[3-end]`, `rgb[3],rgb[10-end]`
+    
     OPTIONS
            --version
                   Show the version and exit.
+    
+           -m, --mode COMMA-SEPARATED IMAGE MODES WITH PAGE RANGES
+                  Override  the image modes encoded in the DjVu file for individual pages. Valid val‐
+                  ues are `infer` (default), `bitonal`, `grayscale` and  `rgb`.  It  sometimes  makes
+                  sense to force bitonal images since they compress well.
+    
+           --dpi COMMA-SEPARATED INTEGERS WITH PAGE RANGES
+                  Override the DPI values encoded in the DjVu file for individual pages.
+    
+           -q, --quality COMMA-SEPARATED INTEGERS WITH PAGE RANGES
+                  Determine  the  quality  of images in output. Valid values range between 1 and 100.
+                  Used only for JPEG compression, i.e. RGB and Grayscale images. Passed  directly  to
+                  Pillow and to OCRmyPDF's optimizer.
     
            -d, --delete-working
                   Delete any existing files in the working directory prior to writing to it.
@@ -22,8 +40,11 @@
            -w, --preserve-working
                   Preserve the working directory after script termination.
     
-           -o, --overwrite
+           -f, --overwrite
                   Overwrite destination file.
+    
+           -o     Deprecated  flag for overwriting destination file. The short variant of --overwrite
+                  has been renamed to -f.
     
            -v, --verbose
                   Display debug messages.
@@ -40,21 +61,14 @@
            -p, --pool-size INTEGER RANGE
                   Size of MultiProcessing pool for handling page-by-page operations.  [x>=0]
     
-           -q, --quality INTEGER RANGE
-                  Quality of images in output. Used only for JPEG compression, i.e. RGB and Grayscale
-                  images. Passed directly to Pillow and to OCRmyPDF's optimizer.  [0<=x<=100]
-    
-           -m, --mode [infer|bitonal|grayscale|rgb]
-                  Override the image modes encoded in the DjVu file for individual  pages.  It  some‐
-                  times makes sense to force bitonal images since they compress well.
-    
-           --dpi INTEGER RANGE
-                  Override DPI values encoded in the DjVu file for individual pages.  [x>=1]
-    
-           --ocr TEXT
-                  Perform  OCR via OCRmyPDF rather than trying to convert the text layer. If this pa‐
-                  rameter has a value, it should be a JSON dictionary of  options  to  be  passed  to
+           --ocr JSON OBJECT
+                  Perform OCR via OCRmyPDF rather than trying to convert the text layer. If this  pa‐
+                  rameter  has  a  value,  it  should be a JSON dictionary of options to be passed to
                   OCRmyPDF.
+    
+           --socr COMMA-SEPARATED LANGUAGES
+                  "Streamlined"  OCR;  `--ocrs  eng,grc`  expands  to  `--ocr  '{"language":  ["eng",
+                  "grc"]}'`.
     
     EXAMPLES
            Produce "file.pdf" in the current directory:
@@ -69,16 +83,21 @@
     
                   dpsprep --pool=16 input.djvu
     
-           Force bitonal images:
+           Force all pages to be bitonal:
     
                   dpsprep --mode bitonal input.djvu
     
+           Force  bitonal  pages  but  leave the cover page as-is (can be useful with badly digitized
+           books):
+    
+                  dpsprep --mode bitonal[2-end] input.djvu
+    
            Produce an output file by disregarding the text layer and running OCRmyPDF instead:
     
-                  dpsprep --ocr '{"language": ["rus", "eng"]}' input.djvu
+                  dpsprep --socr rus,eng,grc input.djvu
     
            Simply disregard the text layer without OCR:
     
                   dpsprep --no-text input.djvu
     
-    v2.5.4-11-g6a66e20                          2026-05-06                                 DPSPREP(1)
+    v2.5.4-19-g76eb8cf                          2026-05-06                                 DPSPREP(1)
