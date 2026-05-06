@@ -100,4 +100,4 @@
     
                   dpsprep --no-text input.djvu
     
-    v2.6.0                                      2026-05-06                                 DPSPREP(1)
+    v2.6.1                                      2026-05-06                                 DPSPREP(1)
