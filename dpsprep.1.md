@@ -16,45 +16,45 @@
            --version
                   Show the version and exit.
     
-           --ocr TEXT
-                  Perform OCR via OCRmyPDF rather than trying to convert the text layer. If this  pa‐
-                  rameter  has  a  value,  it  should be a JSON dictionary of options to be passed to
-                  OCRmyPDF.
+           -d, --delete-working
+                  Delete any existing files in the working directory prior to writing to it.
     
-           --dpi INTEGER RANGE
-                  Override DPI values encoded in the DjVu file for individual pages.  [x>=1]
+           -w, --preserve-working
+                  Preserve the working directory after script termination.
     
-           -m, --mode [infer|bitonal|grayscale|rgb]
-                  Override the image modes encoded in the DjVu file for individual  pages.  It  some‐
-                  times makes sense to force bitonal images since they compress well.
+           -o, --overwrite
+                  Overwrite destination file.
+    
+           -v, --verbose
+                  Display debug messages.
+    
+           -t, --no-text
+                  Disable the generation of text layers. Implied by --ocr.
+    
+           -O1    Use the lossless PDF image optimization from OCRmyPDF (without performing OCR).
+    
+           -O2    Use the PDF image optimization from OCRmyPDF.
+    
+           -O3    Use the aggressive lossy PDF image optimization from OCRmyPDF.
+    
+           -p, --pool-size INTEGER RANGE
+                  Size of MultiProcessing pool for handling page-by-page operations.  [x>=0]
     
            -q, --quality INTEGER RANGE
                   Quality of images in output. Used only for JPEG compression, i.e. RGB and Grayscale
                   images. Passed directly to Pillow and to OCRmyPDF's optimizer.  [0<=x<=100]
     
-           -p, --pool-size INTEGER RANGE
-                  Size of MultiProcessing pool for handling page-by-page operations.  [x>=0]
+           -m, --mode [infer|bitonal|grayscale|rgb]
+                  Override the image modes encoded in the DjVu file for individual  pages.  It  some‐
+                  times makes sense to force bitonal images since they compress well.
     
-           -O3    Use the aggressive lossy PDF image optimization from OCRmyPDF.
+           --dpi INTEGER RANGE
+                  Override DPI values encoded in the DjVu file for individual pages.  [x>=1]
     
-           -O2    Use the PDF image optimization from OCRmyPDF.
-    
-           -O1    Use the lossless PDF image optimization from OCRmyPDF (without performing OCR).
-    
-           -t, --no-text
-                  Disable the generation of text layers. Implied by --ocr.
-    
-           -v, --verbose
-                  Display debug messages.
-    
-           -o, --overwrite
-                  Overwrite destination file.
-    
-           -w, --preserve-working
-                  Preserve the working directory after script termination.
-    
-           -d, --delete-working
-                  Delete any existing files in the working directory prior to writing to it.
+           --ocr TEXT
+                  Perform  OCR via OCRmyPDF rather than trying to convert the text layer. If this pa‐
+                  rameter has a value, it should be a JSON dictionary of  options  to  be  passed  to
+                  OCRmyPDF.
     
     EXAMPLES
            Produce "file.pdf" in the current directory:
@@ -81,4 +81,4 @@
     
                   dpsprep --no-text input.djvu
     
-    v2.5.4-6-g4824493                           2026-05-05                                 DPSPREP(1)
+    v2.5.4-11-g6a66e20                          2026-05-06                                 DPSPREP(1)
