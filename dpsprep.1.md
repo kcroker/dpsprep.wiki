@@ -15,7 +15,7 @@
            The usage should be straightforward, however the options that accept page  ranges  require
            some elaboration. For example, the --mode option accepts the following values:
     
-               `rgb`, `rgb[3]`, `rgb[3-4]`, `rgb[3-end]`, `rgb[3],rgb[10-end]`
+               "rgb", "rgb[3]", "rgb[3-4]", "rgb[3-end]", "rgb[3],rgb[10-end]"
     
     OPTIONS
            --version
@@ -23,7 +23,7 @@
     
            -m, --mode COMMA-SEPARATED IMAGE MODES WITH PAGE RANGES
                   Override  the image modes encoded in the DjVu file for individual pages. Valid val‐
-                  ues are `infer` (default), `bitonal`, `grayscale` and  `rgb`.  It  sometimes  makes
+                  ues are "infer" (default), "bitonal", "grayscale" and  "rgb".  It  sometimes  makes
                   sense to force bitonal images since they compress well.
     
            --dpi COMMA-SEPARATED INTEGERS WITH PAGE RANGES
@@ -59,7 +59,7 @@
            -O3    Use the aggressive lossy PDF image optimization from OCRmyPDF.
     
            -p, --pool-size INTEGER RANGE
-                  Size of MultiProcessing pool for handling page-by-page operations.  [x>=0]
+                  Size of the MultiProcessing pool that handles page-by-page operations.  [x>=1]
     
            --ocr JSON OBJECT
                   Perform OCR via OCRmyPDF rather than trying to convert the text layer. If this  pa‐
@@ -100,4 +100,4 @@
     
                   dpsprep --no-text input.djvu
     
-    v2.6.2                                      2026-05-06                                 DPSPREP(1)
+    v2.6.3                                      2026-05-07                                 DPSPREP(1)
