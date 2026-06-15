@@ -1,5 +1,8 @@
-* [Man page](./man)
+Usage:
+
+* [Man page](./dpsprep.1)
 
 Implementation details:
+
 * [Compression](./compression)
-* [Text layer](<./text-layer>)
+* [Text layer](./text-layer)

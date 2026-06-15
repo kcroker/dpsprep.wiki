@@ -1,5 +1,3 @@
-# Compression
-
 PDF files full of images cannot be compressed as efficiently as DjVu, sometimes leading to files that are hundreds of megabytes large. Fortunately, books are often [bitonal](https://en.wikipedia.org/wiki/Binary_image), which allows for efficient compression like [group4](https://en.wikipedia.org/wiki/Group_4_compression) or [jbig2](https://en.wikipedia.org/wiki/JBIG2). Unfortunately, in badly digitized books the scanned images may be saved as colorful JPEG files, which can partially be mitigated using `--mode bitonal` (possibly for only a range of pages).
 
 We perform compression in two stages:

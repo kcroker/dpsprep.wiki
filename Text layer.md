@@ -1,5 +1,3 @@
-# Text layer
-
 The visible contents of a DjVu file are well-compressed images (see [LeCun's project page](http://yann.lecun.com/ex/djvu/index.html)). But a DjVu file also contains a "text layer" stored as metadata attached to invisible rectangular blocks. PDF does not support such constructs, so we do a little hack.
 
 We render each page as an image and put it as a background in the PDF. We then use a font, [`invisible1.ttf`](https://github.com/kcroker/dpsprep/blob/master/src/dpsprep/invisible.ttf), taken from ["ifw2kxp"](https://web.archive.org/web/20230926193617/https://www.angelfire.com/pr/pgpf/if.html), to "draw" text. Every time we draw a block of text, we rescale the font so that the width of the text matches that of the corresponding DjVu block.
