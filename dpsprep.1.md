@@ -64,6 +64,10 @@
                   Size of the MultiProcessing pool that handles  page-by-page  operations.  Defaults  to
                   os.process_cpu_count() with a fallback to 2 * os.cpu_count()  [x>=1]
     
+           --tmp DIRECTORY
+                  Override  the default temporary directory (Python's tempfile.gettempdir() with a pref‐
+                  erence for /var/tmp on Unix-like systems).
+    
            --ocr JSON OBJECT
                   Perform OCR via OCRmyPDF rather than trying to convert the text layer. If this parame‐
                   ter has a value, it should be a JSON dictionary of options to be passed to OCRmyPDF.
@@ -88,7 +92,7 @@
     
                   dpsprep --mode bitonal input.djvu
     
-           Force  bitonal  pages  but  leave  the  cover  page as-is (can be useful with badly digitized
+           Force bitonal pages but leave the cover page  as-is  (can  be  useful  with  badly  digitized
            books):
     
                   dpsprep --mode bitonal[2-end] input.djvu
