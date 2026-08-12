@@ -9,31 +9,33 @@
     DESCRIPTION
            Convert DjVu files to PDF.
     
-           The  name  comes from Sony's Digital Paper System (DPS), for which the tool was initially de‐
-           veloped.
+               The  name  comes from Sony's Digital Paper System (DPS), for which the tool was initially
+           developed.
     
-           The usage should be straightforward, however the options that accept page ranges require some
-           elaboration. For example, the --mode option accepts the following values:
+               The usage should be straightforward, however the options that accept page ranges  require
+           some
+               elaboration. For example, the --mode option accepts the following values:
     
-               "rgb", "rgb[3]", "rgb[3,4,5]", "rgb[3-5]", "rgb[3-end]", "bitonal[3],rgb[10-end]"
+                   "rgb", "rgb[3]", "rgb[3,4,5]", "rgb[3-5]", "rgb[3-end]", "bitonal[3],rgb[10-end]"
     
-           Furthermore, --mode can be passed multiple times with the same effect as placing commas.
+               Furthermore, --mode can be passed multiple times with the same effect as placing commas.
+    
     
     OPTIONS
            --version
                   Show the version and exit.
     
            -m, --mode COMMA-SEPARATED IMAGE MODES WITH PAGE RANGES
-                  Override the image modes encoded in the DjVu file for individual pages.  Valid  values
-                  are  "infer"  (default), "bitonal", "grayscale" and "rgb". It sometimes makes sense to
+                  Override  the  image modes encoded in the DjVu file for individual pages. Valid values
+                  are "infer" (default), "bitonal", "grayscale" and "rgb". It sometimes makes  sense  to
                   force bitonal images since they compress well.
     
            --dpi COMMA-SEPARATED INTEGERS WITH PAGE RANGES
                   Override the DPI values encoded in the DjVu file for individual pages.
     
            -q, --quality COMMA-SEPARATED INTEGERS WITH PAGE RANGES
-                  Determine the quality of images in output. Valid values range between 1 and 100.  Used
-                  only  for  JPEG  compression, i.e. RGB and Grayscale images. Passed directly to Pillow
+                  Determine  the quality of images in output. Valid values range between 1 and 100. Used
+                  only for JPEG compression, i.e. RGB and Grayscale images. Passed  directly  to  Pillow
                   and to OCRmyPDF's optimizer.
     
            -d, --delete-working
@@ -61,11 +63,11 @@
            -O3    Use the aggressive lossy PDF image optimization from OCRmyPDF.
     
            -p, --pool-size INTEGER RANGE
-                  Size of the MultiProcessing pool that handles  page-by-page  operations.  Defaults  to
+                  Size  of  the  MultiProcessing  pool that handles page-by-page operations. Defaults to
                   os.process_cpu_count() with a fallback to 2 * os.cpu_count()  [x>=1]
     
            --tmp DIRECTORY
-                  Override  the default temporary directory (Python's tempfile.gettempdir() with a pref‐
+                  Override the default temporary directory (Python's tempfile.gettempdir() with a  pref‐
                   erence for /var/tmp on Unix-like systems).
     
            --ocr JSON OBJECT
@@ -92,7 +94,7 @@
     
                   dpsprep --mode bitonal input.djvu
     
-           Force bitonal pages but leave the cover page  as-is  (can  be  useful  with  badly  digitized
+           Force  bitonal  pages  but  leave  the  cover  page as-is (can be useful with badly digitized
            books):
     
                   dpsprep --mode bitonal[2-end] input.djvu
