@@ -107,4 +107,4 @@
     
                   dpsprep --no-text input.djvu
     
-    2.8.3                                        2026-08-12                                   DPSPREP(1)
+    2.8.4                                        2026-12-11                                   DPSPREP(1)
